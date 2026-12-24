@@ -15,6 +15,33 @@ data:
     - precipitation
   raw_path: data/raw/meknes_hourly.csv
 
+process:
+  interpolation_limit_hours: 6
+  cleaned_path: data/processed/cleaned.csv
+
+features:
+  lags: [1, 2, 3, 7]
+  rolling_windows: [3, 7]
+  target_col: pm2_5_next_day
+  features_path: data/processed/features.csv
+  preprocessor_path: models/preprocessor.pkl
+
 split:
   train_end: "2024-06-30"
   val_end: "2024-12-31"    # everything after = test / simulated production
+
+train:
+  model: random_forest     # ridge | random_forest | hist_gradient_boosting
+  random_state: 42
+  ridge:
+    alpha: 1.0
+  random_forest:
+    n_estimators: 200
+    max_depth: 10
+    min_samples_split: 5
+  hist_gradient_boosting:
+    max_iter: 200
+    learning_rate: 0.05
+    max_depth: 6
+  model_path: models/model.pkl
+  metrics_path: metrics.json

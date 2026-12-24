@@ -1,0 +1,33 @@
+stages:
+  process:
+    cmd: python src/data/process.py
+    deps:
+      - src/data/process.py
+      - data/raw/meknes_hourly.csv
+    params:
+      - process
+    outs:
+      - data/processed/cleaned.csv
+  featurize:
+    cmd: python src/features/build_features.py
+    deps:
+      - src/features/build_features.py
+      - data/processed/cleaned.csv
+    params:
+      - features
+      - split
+    outs:
+      - data/processed/features.csv
+      - models/preprocessor.pkl
+  train:
+    cmd: python src/models/train.py
+    deps:
+      - src/models/train.py
+      - data/processed/features.csv
+    params:
+      - train
+    outs:
+      - models/model.pkl
+    metrics:
+      - metrics.json:
+          cache: false
