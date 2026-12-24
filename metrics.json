@@ -1,0 +1,12 @@
+{
+  "val_mae": 2.1026,
+  "val_rmse": 2.822,
+  "val_r2": 0.5919,
+  "val_baseline_mae": 2.4116,
+  "val_mae_gain_vs_baseline_pct": 12.81,
+  "test_mae": 1.7617,
+  "test_rmse": 2.3371,
+  "test_r2": 0.5931,
+  "test_baseline_mae": 1.8851,
+  "test_mae_gain_vs_baseline_pct": 6.55
+}

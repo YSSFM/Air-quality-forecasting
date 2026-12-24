@@ -1,3 +1,10 @@
 requests
 pandas
 pyyaml
+scikit-learn
+joblib
+matplotlib
+seaborn
+dvc
+pytest
+jupyter

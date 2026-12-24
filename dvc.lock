@@ -1,0 +1,97 @@
+schema: '2.0'
+stages:
+  process:
+    cmd: python src/data/process.py
+    deps:
+    - path: data/raw/meknes_hourly.csv
+      hash: md5
+      md5: 99f0bc5a40006c7b1e892ac56c624950
+      size: 2674875
+    - path: src/data/process.py
+      hash: md5
+      md5: bc7da076705bd636dda82c0d3d86ce4a
+      size: 4349
+    params:
+      params.yaml:
+        process:
+          interpolation_limit_hours: 6
+          cleaned_path: data/processed/cleaned.csv
+    outs:
+    - path: data/processed/cleaned.csv
+      hash: md5
+      md5: 99f0bc5a40006c7b1e892ac56c624950
+      size: 2674875
+  featurize:
+    cmd: python src/features/build_features.py
+    deps:
+    - path: data/processed/cleaned.csv
+      hash: md5
+      md5: 99f0bc5a40006c7b1e892ac56c624950
+      size: 2674875
+    - path: src/features/build_features.py
+      hash: md5
+      md5: 41acfd53e4329b55e14a8f83021e6dcc
+      size: 6071
+    params:
+      params.yaml:
+        features:
+          lags:
+          - 1
+          - 2
+          - 3
+          - 7
+          rolling_windows:
+          - 3
+          - 7
+          target_col: pm2_5_next_day
+          features_path: data/processed/features.csv
+          preprocessor_path: models/preprocessor.pkl
+        split:
+          train_end: '2024-06-30'
+          val_end: '2024-12-31'
+    outs:
+    - path: data/processed/features.csv
+      hash: md5
+      md5: fe30211345a530bf15dc7b1b7dc892c9
+      size: 793135
+    - path: models/preprocessor.pkl
+      hash: md5
+      md5: acf106a2b16533c584b157ae658fdda6
+      size: 4216
+  train:
+    cmd: python src/models/train.py
+    deps:
+    - path: data/processed/features.csv
+      hash: md5
+      md5: fe30211345a530bf15dc7b1b7dc892c9
+      size: 793135
+    - path: src/models/train.py
+      hash: md5
+      md5: 28dc7aa361cd4fd88bea31a32d59abd4
+      size: 3961
+    params:
+      params.yaml:
+        train:
+          model: random_forest
+          random_state: 42
+          ridge:
+            alpha: 1.0
+          random_forest:
+            n_estimators: 200
+            max_depth: 10
+            min_samples_split: 5
+          hist_gradient_boosting:
+            max_iter: 200
+            learning_rate: 0.05
+            max_depth: 6
+          model_path: models/model.pkl
+          metrics_path: metrics.json
+    outs:
+    - path: metrics.json
+      hash: md5
+      md5: d2a55606dfc7fed25f022c2ed3cbe2bd
+      size: 284
+    - path: models/model.pkl
+      hash: md5
+      md5: 6c1e92b51c286d44fd698df357dbc5a4
+      size: 3135185
