@@ -1,0 +1,133 @@
+schema: '2.0'
+stages:
+  features:
+    cmd: python -m src.features.build_features
+    deps:
+    - path: data/raw/meknes_hourly.csv
+      hash: md5
+      md5: 99f0bc5a40006c7b1e892ac56c624950
+      size: 2674875
+    - path: src/config.py
+      hash: md5
+      md5: bf648047ed04c85ecc4933fed3a1ae50
+      size: 609
+    - path: src/features/build_features.py
+      hash: md5
+      md5: 9b113b6510a99bd8fb1ec732366995b2
+      size: 2543
+    params:
+      params.yaml:
+        data.forecast_horizon_hours: 24
+        data.processed_path: data/processed/air_quality.csv
+        data.raw_path: data/raw/meknes_hourly.csv
+        data.target: pm2_5
+    outs:
+    - path: data/processed/air_quality.csv
+      hash: md5
+      md5: a1600c67e4e774dd58c1cf4590625164
+      size: 3859006
+  train:
+    cmd: python -m src.models.train
+    deps:
+    - path: data/processed/air_quality.csv
+      hash: md5
+      md5: a1600c67e4e774dd58c1cf4590625164
+      size: 3859006
+    - path: src/config.py
+      hash: md5
+      md5: bf648047ed04c85ecc4933fed3a1ae50
+      size: 609
+    - path: src/models/train.py
+      hash: md5
+      md5: 9a4b156e090befd71877bf53753af118
+      size: 11105
+    params:
+      params.yaml:
+        models:
+          random_forest:
+            enabled: true
+            search_space:
+              n_estimators:
+              - 100
+              - 200
+              max_depth:
+              - 
+              - 10
+              - 20
+              min_samples_split:
+              - 2
+              - 5
+              min_samples_leaf:
+              - 1
+              - 2
+              max_features:
+              - 0.7
+              - 1.0
+          gradient_boosting:
+            enabled: true
+            search_space:
+              n_estimators:
+              - 100
+              - 200
+              learning_rate:
+              - 0.03
+              - 0.1
+              max_depth:
+              - 2
+              - 3
+              - 4
+              min_samples_split:
+              - 2
+              - 5
+              min_samples_leaf:
+              - 1
+              - 2
+          xgboost:
+            enabled: true
+            search_space:
+              n_estimators:
+              - 100
+              - 200
+              learning_rate:
+              - 0.03
+              - 0.1
+              max_depth:
+              - 3
+              - 5
+              - 7
+              subsample:
+              - 0.8
+              - 1.0
+              colsample_bytree:
+              - 0.8
+              - 1.0
+        outputs:
+          model: models/best_model.joblib
+          metrics: reports/metrics.json
+          comparison: reports/model_comparison.csv
+        split:
+          train_end: '2024-06-30'
+          val_end: '2024-12-31'
+        tracking:
+          experiment_name: air-quality-forecasting
+          store_path: D:/DVC-Storage/mlflow/tracking.db
+          artifact_path: D:/DVC-Storage/mlflow/artifacts
+        training:
+          random_state: 42
+          cv_splits: 3
+          n_iter: 4
+          search_rows: 8000
+          scoring: neg_root_mean_squared_error
+    outs:
+    - path: models/best_model.joblib
+      hash: md5
+      md5: 5e30c2633882e4037bd87a050a058bb2
+      size: 124549
+    - path: reports/metrics.json
+      hash: md5
+      md5: 0e3cdda9b26f0d72c0dc1b0bb9e43551
+      size: 381
+    - path: reports/model_comparison.csv
+      hash: md5
+      md5: 099c7a73e23b7a6fc61955f77bfa0bb2
+      size: 615

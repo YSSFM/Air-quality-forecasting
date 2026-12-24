@@ -14,7 +14,7 @@ AIR_URL = "https://air-quality-api.open-meteo.com/v1/air-quality"
 WEATHER_URL = "https://archive-api.open-meteo.com/v1/archive"
 
 
-def load_params(path: str = "params.yaml") -> dict:
+def load_params(path: str = "D:/MLOPS/Air-quality-forecasting/params.yaml") -> dict:
     with open(path, encoding="utf-8") as f:
         return yaml.safe_load(f)["data"]
 

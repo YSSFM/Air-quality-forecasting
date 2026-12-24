@@ -1,0 +1,34 @@
+
+stages:
+  features:
+    cmd: python -m src.features.build_features
+    deps:
+      - src/features/build_features.py
+      - src/config.py
+      - data/raw/meknes_hourly.csv
+    params:
+      - data.target
+      - data.forecast_horizon_hours
+      - data.raw_path
+      - data.processed_path
+    outs:
+      - data/processed/air_quality.csv
+
+  train:
+    cmd: python -m src.models.train
+    deps:
+      - src/models/train.py
+      - src/config.py
+      - data/processed/air_quality.csv
+    params:
+      - split
+      - training
+      - models
+      - tracking
+      - outputs
+    outs:
+      - models/best_model.joblib
+      - reports/model_comparison.csv
+    metrics:
+      - reports/metrics.json:
+          cache: false

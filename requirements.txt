@@ -1,3 +1,39 @@
-requests
+# ------- Data Visualisation --------
+matplotlib
+seaborn
+
+# ------- Data processing --------
 pandas
-pyyaml
+numpy
+
+# -------- Machine learning --------
+scikit-learn
+
+# -------- Experiment tracking --------
+mlflow
+
+# -------- Data & model versioning --------
+dvc
+dvc-s3       # DVC remote backend (we'll use an S3-compatible local store)
+
+# -------- Model monitoring --------
+evidently
+
+# -------- API serving --------
+fastapi
+uvicorn
+pydantic
+requests
+
+# -------- Regression Model -------
+xgboost
+
+# -------- Testing -------
+pytest
+httpx        # Required by FastAPI's TestClient
+
+# ------- Utilities ---------
+pyyaml          # Reading params.yaml
+joblib          # Saving/loading sklearn objects
+python-dotenv   # Loading .env files
+ipykernel       # Jupyter notebook kernel

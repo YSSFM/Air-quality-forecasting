@@ -7,3 +7,7 @@ venv/
 .vscode/
 mlruns/
 data/raw/*.csv
+data/processed/air_quality.csv
+models/*.joblib
+reports/metrics.json
+reports/model_comparison.csv
