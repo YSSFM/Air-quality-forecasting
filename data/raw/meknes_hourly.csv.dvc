@@ -1,0 +1,5 @@
+outs:
+- md5: 99f0bc5a40006c7b1e892ac56c624950
+  size: 2674875
+  hash: md5
+  path: meknes_hourly.csv
